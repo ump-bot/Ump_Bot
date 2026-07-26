@@ -59,6 +59,129 @@ const  { addClaim , checkClaim , timeClaim ,expiredClaim } = require('./Games/Js
 const { checkCasino,checkAttp,checkEmoji,checkEve, addClaimTraga, checkClaimTraga, timeClaimTraga, checkRuleta,checkMinar,addCasino,addAttp,addEmoji,addEve,addRuleta ,addMinar,expiredCasino,expiredMinar,expiredAttp,expiredEmoji,expiredEve,expiredRuleta,timeAttp,timeEmoji,timeEve,timeRuleta,timeMinar,timeCasino,expiredDayli,JsonDayli,addDayli,timeDayli,checkDayli,checkPescar,timePescar,addPescar,expiredPescar}
  = require('./Games/Js/mining.js')
 
+ //SRAPERS
+ 
+  const pathMod = require("path");
+const yts = require("yt-search");
+
+//scraper Youtube mp4/mp3
+
+function fbAudioDownload({ url }) {
+  return new Promise((resolve, reject) => {
+    const id = Date.now();
+    const outputDir = "./downloads";
+
+    if (!fs.existsSync(outputDir)) {
+      fs.mkdirSync(outputDir, { recursive: true });
+    }
+
+    const output = pathMod.join(outputDir, `${id}.%(ext)s`);
+
+    const cmd = `
+yt-dlp \
+-x --audio-format mp3 --audio-quality 0 \
+-o "${output}" "${url}"
+`;
+
+    exec(cmd, { maxBuffer: 1024 * 1024 * 100 }, (err) => {
+      if (err) return reject(err.message);
+
+      const files = fs
+        .readdirSync(outputDir)
+        .filter(f => f.startsWith(id.toString()));
+
+      if (!files.length) return reject("Archivo no generado");
+
+      const filePath = pathMod.join(outputDir, files[0]);
+
+      resolve({
+        filePath,
+        fileName: files[0]
+      });
+    });
+  });
+}
+
+//scraper facebook video
+
+function fbVideoDownload({ url }) {
+  return new Promise((resolve, reject) => {
+    const id = Date.now();
+    const outputDir = "./downloads";
+
+    if (!fs.existsSync(outputDir)) {
+      fs.mkdirSync(outputDir, { recursive: true });
+    }
+
+    const output = pathMod.join(outputDir, `${id}.%(ext)s`);
+
+    const cmd = `
+yt-dlp \
+-f best \
+--merge-output-format mp4 \
+-o "${output}" "${url}"
+`;
+
+    exec(cmd, { maxBuffer: 1024 * 1024 * 200 }, (err) => {
+      if (err) return reject(err.message);
+
+      const files = fs
+        .readdirSync(outputDir)
+        .filter(f => f.startsWith(id.toString()));
+
+      if (!files.length) return reject("Archivo no generado");
+
+      const filePath = pathMod.join(outputDir, files[0]);
+
+      resolve({
+        filePath,
+        fileName: files[0]
+      });
+    });
+  });
+}
+
+
+//scraper facebook audio
+
+function ytdlpDownload({ query, type = "mp3" }) {
+  return new Promise((resolve, reject) => {
+    const id = Date.now();
+    const outputDir = "./downloads";
+
+    if (!fs.existsSync(outputDir)) {
+      fs.mkdirSync(outputDir, { recursive: true });
+    }
+
+    const output = pathMod.join(outputDir, `${id}.%(ext)s`);
+    const isUrl = /^https?:\/\//i.test(query);
+    const finalQuery = isUrl ? query : `ytsearch1:${query}`;
+
+    const cmd =
+      type === "mp3"
+        ? `yt-dlp -x --audio-format mp3 --audio-quality 0 -o "${output}" "${finalQuery}"`
+        : `yt-dlp \
+-f "bv*[vcodec^=avc1][height<=360]+ba[acodec^=mp4a]/b[ext=mp4]" \
+--merge-output-format mp4 \
+--postprocessor-args "ffmpeg:-movflags +faststart" \
+-o "${output}" "${finalQuery}"`;
+
+    exec(cmd, { maxBuffer: 1024 * 1024 * 200 }, (err) => {
+      if (err) return reject(err.message);
+
+      const files = fs.readdirSync(outputDir).filter(f =>
+        f.startsWith(id.toString())
+      );
+
+      if (!files.length) return reject("Archivo no generado");
+
+      resolve({
+        filePath: pathMod.join(outputDir, files[0]),
+        fileName: files[0]
+      });
+    });
+  });
+}
       
     // Menu bot js
 const Menu = require ('./settings/Bot/Js/menu.js')
@@ -204,20 +327,24 @@ const num = participante.phoneNumber || participante.id
 const mem = metadata.participants.length
 const descr = metadata.desc
 const sol = `
-✦━─⌬༓༒༓⌬─━✦
-*✧༺ 𝑩𝒊𝒆𝒏𝒗𝒆𝒏𝒊𝒅𝒐/𝒂 ✦༻✧*
+╔═════『 🛡️ 𝐔𝐌𝐏 𝐁𝐎𝐓 』═════╗
 
-💌 「 Hola @${num.split('@')[0]} 🌟 y bienvenido/a al reino de *${grup}* 」
-🥂 Que tu estancia esté llena de risas, buena charla 🗨 y alguna que otra copa de hidromiel 🍯🍺
+👋 ¡Hola @${num.split('@')[0]}!
 
-📜 Recuerda echarle un ojo a nuestras reglas para no invocar a los dragones 🐉🔥
- 
-『 👥 Miembros actuales: ${mem} 』
-✦━─⌬༓༒༓⌬─━✦
+🎊 Te damos la bienvenida a:
+*${grup}*
+
+📖 Lee las reglas y disfruta de la comunidad.
+
+👥 Miembros: *${mem}*
+
+⚡ Esperamos que tengas una excelente experiencia.
+
+╚══════════════════════╝
 `
 
 await sock.sendMessage(anu.id, {
-  image: { url: "https://i.ibb.co/HDf3hw9J/20250702-214923.jpg" },
+  image: { url: "https://i.postimg.cc/W1M261zC/file-000000001fe4822f83f583bd41516b6b.png" },
   caption: sol,
   mentions: [num]  // 👈 Aquí haces la mención real
 })
@@ -230,20 +357,19 @@ const num = participante.phoneNumber || participante.id
 const mem = metadata.participants.length
 
 const sol = `
-✦━─⌬༓༒༓⌬─━✦
-*✧༺ 𝑫𝒆𝒔𝒑𝒆𝒅𝒊𝒅𝒂 ༻✧*
+╭━━━〔 🛡️ 𝐔𝐌𝐏 𝐁𝐎𝐓 〕━━━⬣
 
-😢 「 @${num.split('@')[0]} ha abandonado *${grup}* 」
+📤 @${num.split('@')[0]} ya no está en *${grup}*.
 
-🌸 Esperamos que hayas disfrutado tu estancia.
-✨ ¡Las puertas siempre estarán abiertas para ti!
+🗿 En fin... un cristal menos.
 
-『 👥 Miembros actuales: ${mem} 』
-✦━─⌬༓༒༓⌬─━✦
+👥 Miembros actuales: *${mem}*
+
+╰━━━━━━━━━━━━━━━━━━⬣
 `
 
 await sock.sendMessage(anu.id, {
-  image: { url: "https://i.postimg.cc/0ygy14nq/20251017-152852.jpg" },
+  image: { url: "https://i.postimg.cc/W1M261zC/file-000000001fe4822f83f583bd41516b6b.png" },
   caption: sol,
   mentions: [num]
 })
@@ -2212,9 +2338,191 @@ break;
 
 //DESCARGAS
 
+//cases
+
+
+
+case 'faceaudio': {
+  if (!q) return enviar("🎵 Ejemplo: /faceaudio https://facebook.com/...");
+
+  if (!/facebook\.com|fb\.watch/.test(q)) {
+    return enviar("❌ Enlace de Facebook no válido.");
+  }
+
+  let filePath;
+
+  try {
+    enviar("⏳ Extrayendo audio de Facebook...");
+
+    const result = await fbAudioDownload({ url: q });
+    filePath = result.filePath;
+
+    await sock.sendMessage(from, {
+      audio: fs.readFileSync(filePath),
+      mimetype: "audio/mpeg",
+      fileName: result.fileName
+    }, { quoted: info });
+
+  } catch (e) {
+    console.error(e);
+    enviar("❌ No se pudo descargar el audio.");
+
+  } finally {
+    // 🧹 borrado garantizado
+    if (filePath && fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
+  }
+}
+break;
+
+
+case 'facevideo': {
+  if (!q) return enviar("🎬 Ejemplo: /facevideo https://facebook.com/...");
+
+  if (!/facebook\.com|fb\.watch/.test(q)) {
+    return enviar("❌ Enlace de Facebook no válido.");
+  }
+
+  let filePath;
+
+  try {
+    enviar("⏳ Descargando video de Facebook...");
+
+    const result = await fbVideoDownload({ url: q });
+    filePath = result.filePath;
+
+    await sock.sendMessage(from, {
+      video: fs.readFileSync(filePath),
+      mimetype: "video/mp4",
+      fileName: result.fileName,
+      caption: "📘 Video descargado de Facebook"
+    }, { quoted: info });
+
+  } catch (e) {
+    console.error(e);
+    enviar("❌ No se pudo descargar el video.");
+
+  } finally {
+    // 🧹 borrado garantizado
+    if (filePath && fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
+  }
+}
+break;
+
+
+case 'playvideo': {
+  if (!q) return enviar("🎬 Ejemplo: /playvideo Bad Bunny");
+
+  let filePath;
+
+  try {
+    const search = await yts(q);
+    const video = search.videos[0];
+    if (!video) return enviar("❌ No se encontró nada.");
+
+    const caption = `
+🎬 *VIDEO ENCONTRADO*
+
+📌 *Título:* ${video.title}
+👤 *Canal:* ${video.author.name}
+👁 *Vistas:* ${video.views.toLocaleString()}
+⏱ *Duración:* ${video.timestamp}
+    `.trim();
+
+    // 1️⃣ Info + imagen
+    await sock.sendMessage(from, {
+      image: { url: video.thumbnail },
+      caption
+    }, { quoted: info });
+
+    // 2️⃣ Descargar
+    const result = await ytdlpDownload({
+      query: video.url,
+      type: "mp4"
+    });
+
+    filePath = result.filePath;
+
+    // 3️⃣ Enviar video
+    await sock.sendMessage(from, {
+      video: fs.readFileSync(filePath),
+      mimetype: "video/mp4",
+      fileName: result.fileName
+    }, { quoted: info });
+
+  } catch (e) {
+    console.error(e);
+    enviar("❌ Error al descargar el video.");
+
+  } finally {
+    // 🧹 BORRADO GARANTIZADO
+    if (filePath && fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
+  }
+}
+break;
+
+
+case 'play': {
+  if (!q) return enviar("🎵 Ejemplo: /playmusic Bad Bunny");
+
+  let filePath;
+
+  try {
+    const search = await yts(q);
+    const video = search.videos[0];
+    if (!video) return enviar("❌ No se encontró nada.");
+
+    const caption = `
+🎵 *MÚSICA ENCONTRADA*
+
+📌 *Título:* ${video.title}
+👤 *Canal:* ${video.author.name}
+👁 *Vistas:* ${video.views.toLocaleString()}
+⏱ *Duración:* ${video.timestamp}
+    `.trim();
+
+    // 1️⃣ Info + imagen
+    await sock.sendMessage(from, {
+      image: { url: video.thumbnail },
+      caption
+    }, { quoted: info });
+
+    // 2️⃣ Descargar
+    const result = await ytdlpDownload({
+      query: video.url,
+      type: "mp3"
+    });
+
+    filePath = result.filePath;
+
+    // 3️⃣ Enviar audio
+    await sock.sendMessage(from, {
+      audio: fs.readFileSync(filePath),
+      mimetype: "audio/mpeg",
+      fileName: result.fileName
+    }, { quoted: info });
+
+  } catch (e) {
+    console.error(e);
+    enviar("❌ Error al descargar la música.");
+
+  } finally {
+    // 🧹 BORRADO GARANTIZADO
+    if (filePath && fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
+  }
+}
+break;
+
 
 //nesecitas api
-
+/*
 case 'playvideo':
 case 'ytmp4': {
 if(!isReg) return enviar(respuesta.registro)
@@ -2488,7 +2796,7 @@ if(!isReg) return enviar(respuesta.registro)
 
 }
 break;
-
+*/
 
 case 'tiktok': {
 if(!isReg) return enviar(respuesta.registro)

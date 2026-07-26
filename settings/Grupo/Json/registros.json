@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "77782545596562@lid",
+    "nombre": "Josue",
+    "nivel": 1,
+    "xp": 24,
+    "rxp": 0,
+    "dinero": 51,
+    "rep": 0
+  },
+  {
+    "id": "230352450805799@lid",
+    "nombre": "Josue",
+    "nivel": 1,
+    "xp": 1,
+    "rxp": 0,
+    "dinero": 50,
+    "rep": 0
+  },
+  {
+    "id": "42194446635227@lid",
+    "nombre": "Jimenez",
+    "nivel": 1,
+    "xp": 1,
+    "rxp": 0,
+    "dinero": 50,
+    "rep": 0
+  },
+  {
+    "id": "161469899497575@lid",
+    "nombre": "🚫",
+    "nivel": 1,
+    "xp": 1,
+    "rxp": 0,
+    "dinero": 50,
+    "rep": 0
+  }
+]

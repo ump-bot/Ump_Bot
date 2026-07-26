@@ -1,182 +1,172 @@
 const Menu = ( timeFt , Bot , prefixo, sender , groupName  , groupMembers ) => {  
 return `
  ❱ ➢${timeFt}, @${sender.split('@')[0]} 
-╭══════════════════ 
-│✦ ➮ sᴏʏ: ${Bot}
-│✦ ➮ ᴘʀᴇғɪᴊᴏ ᴀᴄᴛᴜᴀʟ: *${prefixo}*
-│✦ ➮ ᴘᴀɢɪɴᴀ ᴏғɪᴄɪᴀʟ:  https://naufrabot.com
+╭══════════════════
+│ ✦ ➮ sᴏʏ: ${Bot}
+│ ✦ ➮ ᴘʀᴇғɪᴊᴏ: *${prefixo}*
 ╰━━━━━─「✪」─━━━━━
 
-➮☆ۣۜۜ͜͡ \`📂 ʟɪsᴛᴀ ᴅᴇ ᴄᴏᴍᴀɴᴅᴏs\` ꔷ㆒⸼݇҉ֻ᠂⃟✥    
+      📂 ʟɪsᴛᴀ ᴅᴇ ᴄᴏᴍᴀɴᴅᴏs
 
-  ━━━━━─「✪」─━━━━━
-    
+━━━━━━━━─「✪」─━━━━━━━━
+
 ╭
-  ❍ 𝐌𝐄𝐍𝐔 𝐈𝐍𝐅𝐎  ❐
+│ ❍ 𝐌𝐄𝐍𝐔 𝐀𝐃𝐌𝐈𝐍 ❐
 ╰
-*➢ping*
-> ➥Velocidad del bot
-*➢perfil*
-> ➥Mira tu perfil
-*➢ship*
-> ➥porcentaje de que le guste alguien
-*➢botcompleto*     
-> ➥Como tener un bot completo
-*➢grupos*
-> ➥Grupos oficiales 
-*➢canales*
-> ➥Canales oficiales
-*➢serbot*
-> ➥Como ser un bot
-*➢Personalizarbot*
-> ➥Como editar este bot
-*➢miapi*
-> ➥Mira tu API key
-*➢comprarapi*
-> ➥Como adquirir una clave API 
- 
-╭
-   ❍ 𝐌𝐄𝐍𝐔 𝐀𝐃𝐌𝐈𝐍  ❐
-╰  
 *➢welcome 1/0*
-> ➥Activa/desactiva las bienvenidas y despedidas
-*➢antilink 1/0*      
-> ➥Activa/desactiva anti enlaces
+> ➥ Activa o desactiva bienvenidas
+*➢antilink 1/0*
+> ➥ Protección anti enlaces
 *➢modoadmin 1/0*
-> ➥Activa/desactiva el uso de solo adm.
+> ➥ Solo administradores
 *➢todos*
-> ➥menciona a todos con @
+> ➥ Menciona a todos
 *➢anuncio*
-> ➥otra forma de mencionar a todos
+> ➥ Anuncio masivo
 *➢ban/kick*
-> ➥Elima a un participante
+> ➥ Expulsa un participante
 *➢notify*
-> ➥notificación fantasma
+> ➥ Notificación fantasma
 *➢grupo*
-> ➥abrir/cerrar grupo
+> ➥ Abrir o cerrar grupo
 *➢rankrep*
-> ➥Ranking de reputación
+> ➥ Ranking de reputación
 *➢rankcoins*
-> ➥Ranking de coins
+> ➥ Ranking de monedas
 *➢ranknivel*
-> ➥Ranking de nivel
- 
- ╭
-  ❍ 𝐌𝐄𝐍𝐔 𝐃𝐄𝐒𝐂𝐀𝐑𝐆𝐀𝐒  ❐
+> ➥ Ranking de niveles
+
+╭
+│ ❍ 𝐌𝐄𝐍𝐔 𝐃𝐄𝐒𝐂𝐀𝐑𝐆𝐀𝐒 ❐
 ╰
 *➢play*
-> ➥Descarga músicas 
-*➢play2*
-> ➥Descarga músicas iPhone
+> ➥ Música
+*➢facevideo*
+> ➥ Descarga video de Facebook
 *➢playvideo*
-> ➥Descarga videos 
-*➢playdoc*
-> ➥Descarga videos en documento
+> ➥ Video
+*➢faceaudio*
+> ➥ Descarga Audio de Facebook
 *➢tiktok*
-> ➥Descarga videos de tiktok
+> ➥ TikTok
 *➢x*
-> ➥Descarga videos X(Twitter)
+> ➥ X (Twitter)
 *➢facebook*
-> ➥Descarga videos de facebook 
+> ➥ Facebook
 *➢instagram*
-> ➥Descarga videos de Instagram
+> ➥ Instagram
 *➢mediafire*
-> ➥Descarga archivos de mediafire 
+> ➥ Archivos MediaFire
 *➢descargarapk*
-> ➥Desacarga apk
+> ➥ Descargar APK
 *➢pinterest*
-> ➥Desacarga imagenes de pinterest
-                  
+> ➥ Imágenes Pinterest
+
 ╭
-   ❍ 𝐌𝐄𝐍𝐔 𝐅𝐈𝐆𝐔𝐒  ❐
+│ ❍ 𝐌𝐄𝐍𝐔 𝐅𝐈𝐆𝐔𝐑𝐀𝐒 ❐
 ╰
 *➢sticker*
-> ➥convierte imagen/vídeo a sticker
+> ➥ Imagen/Vídeo a sticker
 *➢attp*
-> ➥Convierte texto a sticker 
+> ➥ Texto a sticker
 *➢attp2*
-> ➥Convierte texto a sticker 
+> ➥ Texto a sticker
 *➢attp3*
-> ➥Convierte texto a sticker 
-*➢Emojimix*           
-> ➥Mezcla emojis
-╭  
-   ❍ 𝐌𝐄𝐍𝐔 𝐇𝐄𝐑𝐑𝐀𝐌𝐈𝐄𝐍𝐓𝐀𝐒  ❐
-╰   
-*➢toimg*
-> ➥convierte sticker a imagen 
-*➢tomp3*      
-> ➥Convierte vídeo a audio
-*➢ytsearch*
-> ➥Buscar videos en Youtube
-*➢calc*
-> ➥Calculadora en WhatsApp 
-*➢wikipedia*
-> ➥Busca información en Wikipedia
-*➢google*
-> ➥Busca información en Google 
-*➢simi*
-> ➥Habla hot con el bot
-*➢horoscopo*
-> ➥pronostico diario horoscopo
-*➢ia*
-> ➥preguntale a IA
-*➢chatgpt*
-> ➥preguntale a chatpgt 
- 
-╭                    
-   ❍ 𝐌𝐄𝐍𝐔 - 𝐄𝐂𝐎𝐍𝐎𝐌𝐈𝐀  ❐       
-╰      
-*➢Nivel*
-> ➥Mira tu nivel
-*➢cartera*
-> ➥Revisa tu dinero 
-*➢reg*
-> ➥Regiatrate en el sistema
-*➢listreg*
-> ➥Lista de registrados 
-*➢ruleta* 
-> ➥Juega a la ruleta 
-*➢levelup*
-> ➥Sube de nivel 
-*➢minar*
-> ➥Mina y gana
-*➢regalar*
-> ➥Regala dinero
-*➢mireputacion*
-> ➥Mira tu reputación
-*➢tragamonedas*
-> ➥Juega a tragamonedas 
-*➢dayli*   
-> ➥Recibe tu recompensa diaria
-*➢pescar*      
-> ➥Pesca y gana
-*➢tienda*     
-> ➥Compra y vende experiencia 
-*➢casar* 
-> ➥Parejas aleatorias
- 
+> ➥ Texto a sticker
+*➢Emojimix*
+> ➥ Mezcla emojis
+
 ╭
-    ❍ 𝐌𝐄𝐍𝐔 𝐂𝐑𝐄𝐀𝐃𝐎𝐑  ❐
-╰  
+│ ❍ 𝐌𝐄𝐍𝐔 𝐇𝐄𝐑𝐑𝐀𝐌𝐈𝐄𝐍𝐓𝐀𝐒 ❐
+╰
+*➢toimg*
+> ➥ Sticker a imagen
+*➢tomp3*
+> ➥ Vídeo a audio
+*➢ytsearch*
+> ➥ Buscar en YouTube
+*➢calc*
+> ➥ Calculadora
+*➢wikipedia*
+> ➥ Buscar en Wikipedia
+*➢google*
+> ➥ Buscar en Google
+*➢ia*
+> ➥ Inteligencia Artificial
+*➢chatgpt*
+> ➥ ChatGPT
+*➢simi*
+> ➥ Conversar con Simi
+*➢horoscopo*
+> ➥ Horóscopo diario
+
+╭
+│ ❍ 𝐌𝐄𝐍𝐔 𝐄𝐂𝐎𝐍𝐎𝐌𝐈𝐀 ❐
+╰
+*➢Nivel*
+> ➥ Ver nivel
+*➢cartera*
+> ➥ Ver dinero
+*➢reg*
+> ➥ Registrarse
+*➢listreg*
+> ➥ Lista de registrados
+*➢ruleta*
+> ➥ Jugar ruleta
+*➢levelup*
+> ➥ Subir nivel
+*➢minar*
+> ➥ Minar recursos
+*➢regalar*
+> ➥ Regalar dinero
+*➢mireputacion*
+> ➥ Ver reputación
+*➢tragamonedas*
+> ➥ Tragamonedas
+*➢dayli*
+> ➥ Recompensa diaria
+*➢pescar*
+> ➥ Ir a pescar
+*➢tienda*
+> ➥ Comprar y vender
+*➢casar*
+> ➥ Pareja aleatoria
+
+╭
+│ ❍ 𝐌𝐄𝐍𝐔 𝐂𝐑𝐄𝐀𝐃𝐎𝐑 ❐
+╰
 *➢sercreador*
-> ➥Como convertirte en dueño
-*➢antiprivado*            
-> ➥No aseptar personas en tu privado
+> ➥ Cómo ser propietario
+*➢Personalizarbot*
+> ➥ Personalizar el bot
+*➢botcompleto*
+> ➥ Instalar bot completo
+*➢serbot*
+> ➥ Crear un bot
+*➢grupos*
+> ➥ Grupos oficiales
+*➢canales*
+> ➥ Canales oficiales
+*➢miapi*
+> ➥ Ver API Key
+*➢comprarapi*
+> ➥ Comprar API
+*➢antiprivado*
+> ➥ Bloquear privados
 *➢revelarvisu*
-> ➥Revela imagen de vista única 
+> ➥ Revelar vista única
 *➢reiniciar*
-> ➥Reinicia el bot
+> ➥ Reiniciar bot
 *➢setprefix*
-> ➥Cambia el prefijo del bot
+> ➥ Cambiar prefijo
 *➢bangp*
-> ➥Bloquea el uso del bot en un grupo
+> ➥ Bloquear grupo
 *➢unbangp*
-> ➥Desbloquea el uso del bot en un grupo 
+> ➥ Desbloquear grupo
 *➢botoff*
-> ➥Apaga el bot      
+> ➥ Apagar bot
 *➢boton*
-> ➥Prende el bot
+> ➥ Encender bot
  
 `}
 module.exports = Menu 
